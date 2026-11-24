@@ -886,7 +886,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
      и тот же виджет работает и здесь, и на страницах платформы. Подключение
      живёт в шапке, потому что она уже разъезжается по всем лендингам одной
      командой и другого общего блока у статики нет. -->
-<script src="https://iakuban.com/chat-widget.js?v=20260908-1" defer></script>
+<script src="https://iakuban.com/chat-widget.js?v=20261119-1" defer></script>
 <!-- IH-HEADER:END -->
 
 <main>
@@ -1370,7 +1370,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <div class="lead-facts">
  <div class="lead-fact"><div class="v">2&nbsp;500+</div><div class="l">часов практики</div></div>
  <div class="lead-fact"><div class="v">63</div><div class="l">видеоистории выпускников</div></div>
- <div class="lead-fact"><div class="v">PCC ICF</div><div class="l">действующая сертификация</div></div>
+ <div class="lead-fact"><div class="v">PCC ICF</div><div class="l">действующая квалификация</div></div>
  </div>
  </div>
  </div>
@@ -1574,7 +1574,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <div class="t">Остался вопрос?</div>
  <div class="s">Напишите нам — ответим лично</div>
  </div>
- <a class="btn btn-sm" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%20ICF%20Level%202" target="_blank" rel="noopener">Написать в Telegram</a>
+ <a class="btn btn-sm" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%90%D0%BB%D1%85%D0%B8%D0%BC%D0%B8%D0%BA%D0%B0%C2%BB%20%28Level%202%29" target="_blank" rel="noopener">Написать в Telegram</a>
  </div>
  </div>
 </section>
@@ -1865,6 +1865,27 @@ document.addEventListener("DOMContentLoaded", function(event) {
  try{gtag('event','coach_profile_click',{'coach_slug':slug,'link_place':place,'page_block':block,'transport_type':'beacon'});}catch(err){}
  try{ym(109783359,'reachGoal','coach_profile_click',{coach_slug:slug,link_place:place,page_block:block});}catch(err){}
  },true);
+})();
+</script>
+<script>
+/* Партнёрская ссылка iakuban.com/p/<КОД>-l2 (24.11.2026): ?ref= закрепляем в
+   cookie iak_ref (first-touch, как на остальных страницах), а в текст сообщения
+   команде дописываем «Партнёр: AMB-<КОД>-ALHIMIK» — по нему автоответчик ставит
+   человека под партнёра на платформе. Схема та же, что на лендинге MCE. */
+(function(){
+ function rc(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null;}
+ function wc(n,v){var h=location.hostname,m=h.match(/iakuban\.(com|org)$/),d=m?'; domain=.iakuban.'+m[1]:'';
+  document.cookie=n+'='+encodeURIComponent(v)+'; max-age=15552000; path=/; samesite=lax'+d;}
+ var qs=new URLSearchParams(location.search), q=(qs.get('ref')||'').toUpperCase();
+ if(q&&/^[A-Z0-9]{3,16}$/.test(q)&&!rc('iak_ref')) wc('iak_ref',q);
+ var code=(rc('iak_ref')||q||'').toUpperCase();
+ if(!/^[A-Z0-9]{3,16}$/.test(code)) return;
+ var tag=' Партнёр: AMB-'+code+'-ALHIMIK';
+ document.querySelectorAll('a[href^="https://t.me/iakuban_team?text="]').forEach(function(a){
+  var u=new URL(a.href), t=u.searchParams.get('text')||'';
+  if(t.indexOf('AMB-')>=0) return;
+  a.href=u.origin+u.pathname+'?text='+encodeURIComponent(t+tag);
+ });
 })();
 </script>
 </body>
