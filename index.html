@@ -189,6 +189,19 @@ document.addEventListener("DOMContentLoaded", function(event) {
  .accr-strip span{font-size:14.5px;line-height:1.4;color:var(--ink-soft)}
  .accr-strip b{color:#fff;font-weight:600}
 
+ /* дуэт ведущих в hero (18.12.2026, по образцу КЖБ) */
+ .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;width:100%;max-width:520px;justify-self:end}
+ .duo-card{margin:0}
+ .duo-card:nth-child(2){margin-top:44px}
+ .duo-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;
+ box-shadow:0 30px 70px rgba(0,0,0,.5)}
+ .duo-card img.lit{filter:brightness(1.16)}
+ .duo-card figcaption{display:flex;flex-direction:column;gap:3px;margin-top:14px}
+ .duo-card .name{font-size:16px;font-weight:600;color:#fff}
+ .duo-card .role{font-size:13px;line-height:1.4;color:var(--ink-soft)}
+ .team-lead + .team-lead{margin-top:26px}
+ .team-lead img.ph-sasha{object-position:50% 0;filter:none}
+
  /* ─── FACTS ─── */
  .facts{position:relative;max-width:1160px;margin:-96px auto 0;padding:0 20px;z-index:3}
  .facts-card{background:#fff;border-radius:24px;box-shadow:0 30px 70px rgba(20,20,30,.14);
@@ -438,7 +451,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  .lead-fact .v{font-family:var(--headline);font-size:22px;font-weight:500;
  background:linear-gradient(100deg,#3D3DF0,#27009A);-webkit-background-clip:text;background-clip:text;color:transparent}
  .lead-fact .l{font-size:13.5px;color:#6B6B70;margin-top:4px}
- .team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:26px}
+ .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
  /* flex + margin-top:auto у бейджа — плашки уровня стоят в один ряд, даже если описание длиннее */
  .tm{background:#fff;border:1px solid #ECECEF;border-radius:20px;padding:24px 18px;text-align:center;
  display:flex;flex-direction:column}
@@ -544,6 +557,8 @@ document.addEventListener("DOMContentLoaded", function(event) {
  @media (max-width:1020px){
  .hero-in{grid-template-columns:1fr;padding:130px 20px 170px}
  .photo-wrap{justify-self:center}
+ .duo{justify-self:center;max-width:560px}
+ .team-lead img{max-width:440px}
  .badge{left:8px}
  .facts-card{grid-template-columns:1fr 1fr}
  .fact{padding:14px 18px}
@@ -572,6 +587,10 @@ document.addEventListener("DOMContentLoaded", function(event) {
  .whom-card{grid-template-columns:1fr}
  .whom-card img{height:170px}
  .photo{width:min(440px,88vw);height:auto;aspect-ratio:440/520}
+ .duo{gap:12px}
+ .duo-card:nth-child(2){margin-top:0}
+ .duo-card .name{font-size:14px}
+ .duo-card .role{font-size:12px}
  .payback-card{padding:40px 26px 48px}
  .interview-card{padding:40px 26px}
  .sec-title{font-size:30px}
@@ -963,7 +982,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  </script>
  <p class="eyebrow">программа «Путь Алхимика» · аккредитована ICF, уровень Level 2</p>
  <h1>Обучение коучингу <span class="grad">уровня PCC</span>: 126&nbsp;часов за 7&nbsp;месяцев</h1>
- <p class="sub">Квалификацию PCC присваивает ICF: после программы остаются 500&nbsp;часов практики и экзамен. Для коучей с Level 1 или ACC: <b>126 часов живой практики</b> с тренерами PCC и MCC. Ведёт Алексей Якубан, PCC ICF.</p>
+ <p class="sub">Квалификацию PCC присваивает ICF: после программы остаются 500&nbsp;часов практики и экзамен. Для коучей с Level 1 или ACC: <b>126 часов живой практики</b> с тренерами PCC и MCC. Ведут Алексей Якубан и Саша Баранова, PCC ICF.</p>
  <a class="btn btn-lg" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%BD%D0%B5%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%90%D0%BB%D1%85%D0%B8%D0%BC%D0%B8%D0%BA%D0%B0%C2%BB.%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" target="_blank" rel="noopener">Поступить на программу</a>
  <p class="cta-note">Старт второго потока — <b>18&nbsp;апреля 2027</b>. Набор через собеседование: 30&nbsp;минут, бесплатно и ни к чему не обязывает.</p>
  <div class="accr-strip">
@@ -981,14 +1000,15 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <span><b>Идёт набор во второй поток</b></span>
  </div>
  </div>
- <div class="photo-wrap">
- <div class="photo-clip">
- <img class="photo" src="assets/aleksei.jpg" alt="Алексей Якубан" width="440" height="520">
- </div>
- <div class="badge">
- <span class="name">Алексей Якубан</span>
- <span class="role">Коуч PCC ICF · основатель академии</span>
- </div>
+ <div class="duo">
+ <figure class="duo-card">
+ <img class="lit" src="assets/aleksei-yakuban.jpg" alt="Алексей Якубан" width="688" height="860">
+ <figcaption><span class="name">Алексей Якубан</span><span class="role">Коуч PCC ICF · основатель академии</span></figcaption>
+ </figure>
+ <figure class="duo-card">
+ <img src="assets/alexandra-baranova.jpg" alt="Саша Баранова" width="640" height="800">
+ <figcaption><span class="name">Саша Баранова</span><span class="role">Коуч PCC ICF · соавтор программы, старший тренер</span></figcaption>
+ </figure>
  </div>
  </div>
 </section>
@@ -1369,7 +1389,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <div class="payback-card">
  <p class="sec-eyebrow">Деньги</p>
  <h2 class="sec-title">Чек растёт вместе с уровнем</h2>
- <p class="payback-sub">Уровень мастерства — главный фактор цены сессии. <b>Рассрочка на 3, 6, 12 или 18 месяцев</b> без банка позволяет платить частями, а работа с клиентами за деньги идёт параллельно обучению.</p>
+ <p class="payback-sub">Уровень мастерства — главный фактор цены сессии. <b>Рассрочка на 3, 6 или 12 месяцев</b> без банка позволяет платить частями, а работа с клиентами за деньги идёт параллельно обучению.</p>
  <div class="tl">
  <i class="tl-line" aria-hidden="true"></i><i class="tl-runner" aria-hidden="true"></i>
  <div class="tl-stop active">
@@ -1486,8 +1506,8 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <img src="assets/aleksei.jpg" alt="Алексей Якубан" width="340" height="360" loading="lazy">
  <div>
  <h3>Алексей Якубан</h3>
- <p class="role">Коуч PCC ICF · автор программы · лично ведёт тренинги второй ступени</p>
- <p>2&nbsp;500+ часов коучинговой практики. Построил академию и сейчас лично ведёт первый поток второй ступени. <b>Вы учитесь у практикующего коуча, а не по записям.</b></p>
+ <p class="role">Коуч PCC ICF · автор программы · ведёт тренинги второй ступени</p>
+ <p>2&nbsp;500+ часов коучинговой практики. Построил академию и сейчас ведёт первый поток второй ступени вместе с Сашей Барановой. <b>Вы учитесь у практикующих коучей, а не по записям.</b></p>
  <div class="lead-facts">
  <div class="lead-fact"><div class="v">2&nbsp;500+</div><div class="l">часов практики</div></div>
  <div class="lead-fact"><div class="v">63</div><div class="l">видеоистории выпускников</div></div>
@@ -1495,8 +1515,20 @@ document.addEventListener("DOMContentLoaded", function(event) {
  </div>
  </div>
  </div>
+ <div class="team-lead">
+ <img class="ph-sasha" src="assets/alexandra-baranova.jpg" alt="Саша Баранова" width="640" height="800" loading="lazy">
+ <div>
+ <h3>Саша Баранова</h3>
+ <p class="role">Коуч PCC ICF · соавтор программы · старший тренер · методолог академии</p>
+ <p>Соавтор программы и старший тренер второй ступени. В академии Саша отвечает за методологию, то есть за то, как устроено обучение. С апреля 2026 года она ещё и ментор-коуч программы: <b>ведёт менторинг студентов.</b></p>
+ <div class="lead-facts">
+ <div class="lead-fact"><div class="v">PCC ICF</div><div class="l">квалификация</div></div>
+ <div class="lead-fact"><div class="v">Старший тренер</div><div class="l">второй ступени</div></div>
+ <div class="lead-fact"><div class="v">С апреля 2026</div><div class="l">ментор-коуч программы</div></div>
+ </div>
+ </div>
+ </div>
  <div class="team-grid">
- <div class="tm"><img src="assets/team_sasha.jpg" alt="Саша Баранова" width="104" height="104" loading="lazy"><div class="name">Саша Баранова</div><div class="role">со-автор программы, старший тренер, методолог</div><span class="lvl">PCC ICF</span></div>
  <div class="tm"><img src="assets/team_olga.jpg" alt="Ольга Вильковская" width="104" height="104" loading="lazy"><div class="name">Ольга Вильковская</div><div class="role">супервизор, эксперт ФПКиН, президент клуба коучей ВШЭ</div><span class="lvl">PCC ICF</span></div>
  <div class="tm"><img src="assets/team_elena.jpg" alt="Елена Зарудаева" width="104" height="104" loading="lazy"><div class="name">Елена Зарудаева</div><div class="role">ментор и супервизор, психолог</div><span class="lvl">PCC ICF</span></div>
  <div class="tm mcc"><img src="assets/team_levina.jpg" alt="Анастасия Левина" width="104" height="104" loading="lazy"><div class="name">Анастасия Левина</div><div class="role">приглашённый тренер и ментор, кандидат наук</div><span class="lvl">MCC ICF</span></div>
@@ -1578,42 +1610,42 @@ document.addEventListener("DOMContentLoaded", function(event) {
  <span class="flag">Выбор большинства</span>
  <h3>Мудрец</h3>
  <p class="price"><span data-s="m-once">2 300</span> € <small>одним платежом</small></p>
- <p class="full"><span data-s="m-full18">2 850</span> € при рассрочке на 18 месяцев</p>
+ <p class="full"><span data-s="m-full12">2 650</span> € при рассрочке на 12 месяцев</p>
  <ul>
  <li>Полная программа: 126 часов, менторинги, супервизии</li>
  <li>Сертификат ICF Level 2 + мастермайнд по PCC</li>
  <li>2 демо-сессии и менторинги MCC</li>
  </ul>
- <p class="extra">Внутренняя рассрочка — <b>от <span data-s="m-month18">158</span> €/мес</b></p>
- <p class="seats" data-s="m-seats">Всего <b>25 мест</b> в потоке</p>
+ <p class="extra">Внутренняя рассрочка — <b>от <span data-s="m-month12">221</span> €/мес</b></p>
+ <p class="seats" data-s="m-seats">Всего <b>33 места</b> в потоке</p>
  <a class="btn btn-lg" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%BD%D0%B5%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%90%D0%BB%D1%85%D0%B8%D0%BC%D0%B8%D0%BA%D0%B0%C2%BB.%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" target="_blank" rel="noopener">Записаться на собеседование</a>
  </div>
  <div class="plan">
  <h3>Правитель</h3>
  <p class="price"><span data-s="p-once">3 500</span> € <small>одним платежом</small></p>
- <p class="full"><span data-s="p-full18">4 300</span> € при рассрочке на 18 месяцев</p>
+ <p class="full"><span data-s="p-full12">4 050</span> € при рассрочке на 12 месяцев</p>
  <ul>
  <li>Всё из тарифа «Мудрец»</li>
  <li class="diff">8 индивидуальных коуч-сессий с коучем <b>PCC ICF</b> — уровень, к которому вы идёте</li>
  </ul>
- <p class="extra">Внутренняя рассрочка — <b>от <span data-s="p-month18">239</span> €/мес</b></p>
+ <p class="extra">Внутренняя рассрочка — <b>от <span data-s="p-month12">338</span> €/мес</b></p>
  <p class="seats" data-s="p-seats">Всего <b>5 мест</b> в тарифе</p>
  <a class="btn btn-lg" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%BD%D0%B5%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%90%D0%BB%D1%85%D0%B8%D0%BC%D0%B8%D0%BA%D0%B0%C2%BB.%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" target="_blank" rel="noopener">Записаться на собеседование</a>
  </div>
  <div class="plan">
  <h3>Маг</h3>
  <p class="price"><span data-s="g-once">4 700</span> € <small>одним платежом</small></p>
- <p class="full"><span data-s="g-full18">5 800</span> € при рассрочке на 18 месяцев</p>
+ <p class="full"><span data-s="g-full12">5 450</span> € при рассрочке на 12 месяцев</p>
  <ul>
  <li>Всё из тарифа «Мудрец»</li>
  <li class="diff">8 индивидуальных коуч-сессий лично с <b>Алексеем Якубаном</b> + стратегия вашей практики</li>
  </ul>
- <p class="extra">Внутренняя рассрочка — <b>от <span data-s="g-month18">322</span> €/мес</b></p>
+ <p class="extra">Внутренняя рассрочка — <b>от <span data-s="g-month12">454</span> €/мес</b></p>
  <p class="seats" data-s="g-seats">Всего <b>3 места</b> в тарифе</p>
  <a class="btn btn-lg" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%BD%D0%B5%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%90%D0%BB%D1%85%D0%B8%D0%BC%D0%B8%D0%BA%D0%B0%C2%BB.%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" target="_blank" rel="noopener">Записаться на собеседование</a>
  </div>
  </div>
- <p class="pricing-foot"><b>Внутренняя рассрочка на 3, 6, 12 или 18 месяцев — без банка.</b></p>
+ <p class="pricing-foot"><b>Внутренняя рассрочка на 3, 6 или 12 месяцев — без банка.</b></p>
  </div>
 </section>
 
@@ -1675,7 +1707,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
  </details>
  <details>
  <summary>Есть ли рассрочка на «Путь Алхимика»?</summary>
- <p>Да, внутренняя рассрочка на 3, 6, 12 или 18 месяцев — без банка. Например, тариф «Мудрец» — <b>от <span data-s="faq-month18">158</span> € в месяц</b> при рассрочке на 18 месяцев.</p>
+ <p>Да, внутренняя рассрочка на 3, 6 или 12 месяцев — без банка. Например, тариф «Мудрец» — <b>от <span data-s="faq-month12">221</span> € в месяц</b> при рассрочке на 12 месяцев.</p>
  </details>
  <details>
  <summary>Что если я не получу PCC сразу после программы?</summary>
@@ -1838,7 +1870,20 @@ document.addEventListener("DOMContentLoaded", function(event) {
         "courseMode": "Online",
         "startDate": "2027-04-18",
         "endDate": "2027-10-31",
-        "courseWorkload": "PT126H"
+        "courseWorkload": "PT126H",
+        "instructor": [
+          {
+            "@type": "Person",
+            "@id": "https://iakuban.com/#person",
+            "name": "Алексей Якубан"
+          },
+          {
+            "@type": "Person",
+            "name": "Саша Баранова",
+            "alternateName": "Александра Баранова",
+            "jobTitle": "PCC ICF Coach, Methodologist"
+          }
+        ]
       }
     },
     {
@@ -1897,7 +1942,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
           "name": "Есть ли рассрочка на «Путь Алхимика»?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да, внутренняя рассрочка на 3, 6, 12 или 18 месяцев без банка — от 158 € в месяц."
+            "text": "Да, внутренняя рассрочка на 3, 6 или 12 месяцев без банка — от 221 € в месяц."
           }
         },
         {
